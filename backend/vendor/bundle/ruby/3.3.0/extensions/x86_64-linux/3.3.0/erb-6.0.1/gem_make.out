@@ -1,0 +1,19 @@
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/erb-6.0.1/ext/erb/escape
+/usr/local/bin/ruby extconf.rb
+checking for rb_ext_ractor_safe() in ruby.h... yes
+creating Makefile
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/erb-6.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-vtguar sitelibdir\=./.gem.20260308-7-vtguar clean
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/erb-6.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-vtguar sitelibdir\=./.gem.20260308-7-vtguar
+compiling escape.c
+linking shared-object erb/escape.so
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/erb-6.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-vtguar sitelibdir\=./.gem.20260308-7-vtguar install
+/usr/bin/install -c -m 0755 escape.so ./.gem.20260308-7-vtguar/erb
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/erb-6.0.1/ext/erb/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-vtguar sitelibdir\=./.gem.20260308-7-vtguar clean

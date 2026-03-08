@@ -1,0 +1,18 @@
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+/usr/local/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-qs4uef sitelibdir\=./.gem.20260308-7-qs4uef clean
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-qs4uef sitelibdir\=./.gem.20260308-7-qs4uef
+compiling escape.c
+linking shared-object cgi/escape.so
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-qs4uef sitelibdir\=./.gem.20260308-7-qs4uef install
+/usr/bin/install -c -m 0755 escape.so ./.gem.20260308-7-qs4uef/cgi
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260308-7-qs4uef sitelibdir\=./.gem.20260308-7-qs4uef clean
