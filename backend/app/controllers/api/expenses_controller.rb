@@ -1,6 +1,6 @@
 class Api::ExpensesController < ApplicationController
   def index
-    expenses = Expense.includes(:category).order(created_at: :desc)
+    expenses = Expense.includes(:category).order(date: :desc, created_at: :desc)
 
     if params[:year].present? && params[:month].present?
       year = params[:year].to_i
@@ -9,14 +9,14 @@ class Api::ExpensesController < ApplicationController
       start_date = Date.new(year, month, 1)
       end_date = start_date.end_of_month
 
-      expenses = expenses.where(created_at: start_date.beginning_of_day..end_date.end_of_day)
+      expenses = expenses.where(date: start_date..end_date)
     end
 
     render json: expenses.map { |expense| format_expense(expense) }
   end
 
   def create
-    expense = Expense.new(expense_params)
+    expense = Expense.new(expense_params_with_category)
 
     if expense.save
       render json: format_expense(expense), status: :created
@@ -28,7 +28,7 @@ class Api::ExpensesController < ApplicationController
   def update
     expense = Expense.find(params[:id])
 
-    if expense.update(expense_params)
+    if expense.update(expense_params_with_category)
       render json: format_expense(expense)
     else
       render json: { errors: expense.errors.full_messages }, status: :unprocessable_entity
@@ -36,15 +36,29 @@ class Api::ExpensesController < ApplicationController
   end
 
   def destroy
-    expense = Expense.find(params[:id])
-    expense.destroy
+    expense = Expense.find_by(id: params[:id])
+    expense&.destroy
     head :no_content
   end
 
   private
 
   def expense_params
-    params.require(:expense).permit(:description, :amount, :category_id, :date)
+    params.require(:expense).permit(:description, :amount, :category_id, :category, :date)
+  end
+
+  def expense_params_with_category
+    permitted = expense_params.to_h.symbolize_keys
+    category_name = permitted.delete(:category)
+
+    if permitted[:category_id].blank? && category_name.present?
+      normalized_name = category_name.strip
+      category = Category.where("LOWER(name) = ?", normalized_name.downcase).first
+      category ||= Category.create(name: normalized_name)
+      permitted[:category_id] = category.id if category.persisted?
+    end
+
+    permitted
   end
 
   def format_expense(expense)

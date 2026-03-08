@@ -47,17 +47,41 @@ export async function fetchCategories(): Promise<
 }
 
 /**
+ * Create a new category
+ */
+export async function createCategory(name: string): Promise<{ id: number; name: string }> {
+  const response = await fetch(`${API_BASE_URL}/categories`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ category: { name } }),
+  });
+
+  if (!response.ok) {
+    let errorMessage = "Failed to create category";
+    try {
+      const body = await response.json();
+      if (Array.isArray(body?.errors) && body.errors.length > 0) {
+        errorMessage = body.errors.join(", ");
+      }
+    } catch {
+      // keep default message
+    }
+    throw new Error(errorMessage);
+  }
+
+  return response.json();
+}
+
+/**
  * Create a new expense
  */
 export async function createExpense(data: ExpenseFormData): Promise<Expense> {
-  // Convert category name to category_id
-  const categories = await fetchCategories();
-  const category = categories.find((c) => c.name === data.category);
-
   const expenseData = {
     description: data.description,
     amount: data.amount,
-    category_id: category?.id,
+    category: data.category,
     date: data.date,
   };
 
@@ -70,7 +94,16 @@ export async function createExpense(data: ExpenseFormData): Promise<Expense> {
   });
 
   if (!response.ok) {
-    throw new Error("Failed to create expense");
+    let errorMessage = "Failed to create expense";
+    try {
+      const body = await response.json();
+      if (Array.isArray(body?.errors) && body.errors.length > 0) {
+        errorMessage = body.errors.join(", ");
+      }
+    } catch {
+      // keep default message
+    }
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -83,16 +116,27 @@ export async function updateExpense(
   id: number,
   data: Partial<ExpenseFormData>,
 ): Promise<Expense> {
+  const payload: Record<string, unknown> = { ...data };
+
   const response = await fetch(`${API_BASE_URL}/expenses/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ expense: data }),
+    body: JSON.stringify({ expense: payload }),
   });
 
   if (!response.ok) {
-    throw new Error("Failed to update expense");
+    let errorMessage = "Failed to update expense";
+    try {
+      const body = await response.json();
+      if (Array.isArray(body?.errors) && body.errors.length > 0) {
+        errorMessage = body.errors.join(", ");
+      }
+    } catch {
+      // keep default message
+    }
+    throw new Error(errorMessage);
   }
 
   return response.json();
@@ -105,6 +149,11 @@ export async function deleteExpense(id: number): Promise<void> {
   const response = await fetch(`${API_BASE_URL}/expenses/${id}`, {
     method: "DELETE",
   });
+
+  // Treat missing rows as already deleted to keep UI consistent.
+  if (response.status === 404) {
+    return;
+  }
 
   if (!response.ok) {
     throw new Error("Failed to delete expense");
